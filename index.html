@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Grad Journey">
+<meta name="theme-color" content="#c2185b">
+<meta name="description" content="Be Part of My Graduation Journey - Ana Bia L. Gulles, UM Digos College">
+
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+
+<title>Be Part of My Graduation Journey</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Quicksand:wght@400;500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --pink-deep: #c2185b;
+    --pink-mid: #e91e8c;
+    --pink-light: #f48fb1;
+    --pink-pale: #fce4ec;
+    --pink-ultra: #fdf0f5;
+    --gold: #f9a825;
+    --white: #ffffff;
+    --text-dark: #3d0020;
+    --text-mid: #880e4f;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body { width: 100%; height: 100%; overflow-x: hidden; }
+
+  body {
+    font-family: 'Quicksand', sans-serif;
+    background: var(--pink-pale);
+    min-height: 100svh;
+    padding-top: var(--safe-top);
+    padding-bottom: var(--safe-bottom);
+    padding-left: var(--safe-left);
+    padding-right: var(--safe-right);
+  }
+
+  /* ── INSTALL BANNER ── */
+  #install-banner {
+    display: none;
+    position: fixed;
+    bottom: calc(16px + var(--safe-bottom));
+    left: 16px; right: 16px;
+    background: linear-gradient(135deg, var(--pink-deep), var(--pink-mid));
+    color: white;
+    border-radius: 16px;
+    padding: 14px 16px;
+    z-index: 9999;
+    box-shadow: 0 8px 32px rgba(194,24,91,0.45);
+    align-items: center;
+    gap: 12px;
+    animation: slideUp 0.4s ease;
+  }
+  #install-banner.show { display: flex; }
+  @keyframes slideUp { from { transform: translateY(80px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  #install-banner .banner-icon { font-size: 28px; flex-shrink: 0; }
+  #install-banner .banner-text { flex: 1; }
+  #install-banner .banner-text strong { display: block; font-size: 13px; font-weight: 700; }
+  #install-banner .banner-text span { font-size: 11px; opacity: 0.85; }
+  #install-banner button {
+    background: white; color: var(--pink-deep); border: none; border-radius: 10px;
+    padding: 8px 14px; font-size: 12px; font-weight: 700; cursor: pointer;
+    font-family: 'Quicksand', sans-serif; flex-shrink: 0;
+  }
+  #install-close { background: none !important; color: rgba(255,255,255,0.7) !important; padding: 4px 8px !important; font-size: 18px !important; }
+
+  /* ── PAGE ── */
+  .page {
+    width: 100%; max-width: 520px; margin: 0 auto;
+    background: var(--white); min-height: 100svh;
+    box-shadow: 0 0 40px rgba(194,24,91,0.15);
+    animation: fadeIn 0.5s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(160deg, var(--pink-deep) 0%, var(--pink-mid) 65%, #f06292 100%);
+    padding: 18px 20px 14px; position: relative; overflow: hidden;
+  }
+  .header::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% -20%, rgba(255,255,255,0.2) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .header-logos { display: flex; align-items: center; justify-content: flex-start; gap: 10px; position: relative; z-index: 1; }
+  .logo-slot {
+    width: 62px; height: 62px; border-radius: 50%;
+    background: transparent; border: none;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 9.5px; color: rgba(255,255,255,0.9); font-weight: 700;
+    gap: 2px; overflow: hidden; flex-shrink: 0;
+  }
+  .logo-slot img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+  .logo-slot .licon { font-size: 22px; }
+ .logos-pair { display: flex; gap: 6px; flex-shrink: 0; margin-right: -6px; }
+  .school-block { flex: 1; text-align: center; }
+  .school-name {
+    font-family: 'Playfair Display', serif; font-size: clamp(12px, 3.5vw, 16px); font-weight: 900;
+    color: var(--white); line-height: 1.15; letter-spacing: 0.5px;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.2);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .school-sub { font-size: clamp(9px, 2.5vw, 10.5px); color: rgba(255,255,255,0.82); font-weight: 600; margin-top: 4px; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sparkle-bar { display: flex; align-items: center; gap: 6px; margin-top: 10px; position: relative; z-index: 1; }
+  .sparkle-bar .sline { flex: 1; height: 1px; background: rgba(255,255,255,0.3); }
+  .sparkle-bar .sdot { font-size: 13px; color: var(--gold); animation: twinkle 1.8s infinite alternate; }
+  .sparkle-bar .sdot:nth-child(2) { animation-delay: 0.3s; }
+  .sparkle-bar .sdot:nth-child(4) { animation-delay: 0.6s; }
+  @keyframes twinkle { from { opacity: 0.4; transform: scale(0.85); } to { opacity: 1; transform: scale(1.15); } }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    background: linear-gradient(180deg, #e91e8c 0%, #f06292 45%, var(--pink-pale) 100%);
+    display: flex; align-items: flex-end; justify-content: center; overflow: hidden;
+  }
+  .hero-bg-circles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .hero-bg-circles::before {
+    content: ''; position: absolute; width: 280px; height: 280px; border-radius: 50%;
+    background: rgba(255,255,255,0.07); top: -100px; right: -80px;
+  }
+  .hero-bg-circles::after {
+    content: ''; position: absolute; width: 180px; height: 180px; border-radius: 50%;
+    background: rgba(255,255,255,0.06); top: 20px; left: -60px;
+  }
+.photo-area {
+    width: 80%; max-width: 320px; height: 420px;
+    background: transparent; border: none; border-radius: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.9); font-size: 13px; font-weight: 600; gap: 10px;
+    position: relative; z-index: 2; overflow: hidden;
+  }
+  .photo-area img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center 50%; display: block;
+  }
+  .photo-area .picon { font-size: 52px; opacity: 0.65; position: relative; z-index: 1; }
+  .photo-area > span:not(.picon) { position: relative; z-index: 1; }
+  .hero-caption {
+    position: absolute; bottom: 0; left: 0; right: 0; text-align: center;
+    padding: 10px 16px 14px;
+    background: linear-gradient(0deg, var(--pink-pale) 60%, transparent 100%);
+    z-index: 3;
+  }
+  .be-part-txt { font-size: 11px; font-weight: 700; letter-spacing: 3.5px; color: var(--pink-deep); text-transform: uppercase; margin-bottom: 2px; }
+  .grad-title {
+    font-family: 'Playfair Display', serif; font-size: clamp(28px, 8vw, 38px);
+    font-weight: 900; font-style: italic; color: var(--pink-deep); line-height: 1;
+    text-shadow: 0 2px 12px rgba(194,24,91,0.12);
+  }
+  .exclaim { color: var(--gold); }
+
+  /* ── NAME BAND ── */
+  .name-band { background: linear-gradient(135deg, var(--pink-deep) 0%, #ad1457 100%); padding: 14px 20px; }
+  .name-band h2 { font-family: 'Playfair Display', serif; font-size: clamp(18px, 5vw, 22px); color: var(--white); font-weight: 700; margin-bottom: 4px; }
+  .name-band p { font-size: 12px; color: rgba(255,255,255,0.85); line-height: 1.55; font-weight: 500; }
+
+  /* ── QR SECTION ── */
+  .qr-wrapper { background: var(--pink-ultra); padding: 16px 20px 20px; }
+  .qr-header {
+    background: linear-gradient(135deg, var(--pink-deep), var(--pink-mid));
+    color: white; text-align: center; font-size: 12px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase; padding: 11px 0;
+    border-radius: 14px 14px 0 0;
+  }
+  .qr-cards {
+    background: white; border: 2px solid var(--pink-light); border-top: none;
+    border-radius: 0 0 16px 16px; padding: 18px 12px 16px;
+  }
+  .qr-row { display: flex; justify-content: space-around; gap: 8px; }
+  .qr-item { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; }
+  .qr-box {
+    width: 100%; aspect-ratio: 1; max-width: 96px;
+    border: 2.5px dashed var(--pink-mid); border-radius: 12px;
+    background: var(--pink-ultra); display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-size: 10px; color: var(--pink-deep); font-weight: 600; gap: 4px; overflow: hidden;
+  }
+  .qr-box img { width: 100%; height: 100%; object-fit: contain; }
+  .qr-box .qi { font-size: 30px; opacity: 0.55; }
+  .qr-name { font-size: 11px; font-weight: 700; color: var(--text-dark); text-align: center; }
+  .qr-num  { font-size: 11.5px; font-weight: 700; color: var(--pink-deep); text-align: center; }
+  .qr-tag  { font-size: 10px; font-weight: 700; color: white; background: linear-gradient(135deg, var(--pink-deep), var(--pink-mid)); border-radius: 20px; padding: 2px 10px; }
+
+  /* ── BODY CONTENT ── */
+  .content { background: var(--pink-ultra); padding: 20px 20px 8px; }
+  .appeal {
+    font-size: 13px; color: var(--text-dark); line-height: 1.8;
+    font-style: italic; font-weight: 500; text-align: center;
+    padding-bottom: 18px; border-bottom: 1px solid rgba(194,24,91,0.12); margin-bottom: 18px;
+  }
+
+  /* ── EXPENSES TOGGLE BUTTON ── */
+  .expenses-toggle {
+    width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;
+    background: linear-gradient(135deg, var(--pink-deep), var(--pink-mid));
+    color: white; border: none; border-radius: 50px;
+    padding: 13px 24px; font-size: 14px; font-weight: 700;
+    font-family: 'Quicksand', sans-serif; letter-spacing: 0.4px;
+    cursor: pointer; box-shadow: 0 5px 18px rgba(194,24,91,0.32);
+    margin-bottom: 0; transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .expenses-toggle:active { transform: scale(0.97); }
+  .exp-btn-icon { font-size: 16px; }
+  .exp-arrow { font-size: 11px; opacity: 0.85; transition: transform 0.3s; }
+  .exp-arrow.open { transform: rotate(180deg); }
+
+  .expenses-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 9px 12px; padding: 16px 4px 4px; margin-bottom: 4px;
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.35s ease, opacity 0.3s ease, padding 0.3s ease;
+    padding-top: 0;
+  }
+  .expenses-grid.open {
+    max-height: 300px;
+    opacity: 1;
+    padding-top: 16px;
+  }
+  .exp-item { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--pink-deep); letter-spacing: 0.3px; }
+  .exp-dot { width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, var(--pink-mid), var(--pink-deep)); flex-shrink: 0; }
+
+  .thankyou { font-size: 13px; color: var(--text-mid); font-style: italic; text-align: center; padding: 14px 0 20px; font-weight: 500; }
+
+  /* ── MESSENGER ── */
+  .messenger-section { background: var(--pink-ultra); padding: 6px 20px 24px; text-align: center; }
+  .messenger-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(135deg, var(--pink-deep), var(--pink-mid));
+    color: white; text-decoration: none; padding: 15px 32px; border-radius: 50px;
+    font-size: 14.5px; font-weight: 700; letter-spacing: 0.3px;
+    box-shadow: 0 6px 22px rgba(194,24,91,0.38);
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: 'Quicksand', sans-serif; width: 100%; justify-content: center; max-width: 340px;
+  }
+  .messenger-btn:active { transform: scale(0.97); box-shadow: 0 3px 12px rgba(194,24,91,0.3); }
+  .messenger-btn svg { width: 22px; height: 22px; fill: white; flex-shrink: 0; }
+
+  /* ── FOOTER ── */
+  .footer { background: linear-gradient(135deg, var(--pink-deep), #ad1457); text-align: center; padding: 16px 20px calc(16px + var(--safe-bottom)); }
+  .hearts { color: var(--gold); font-size: 18px; letter-spacing: 6px; display: block; margin-bottom: 5px; }
+  .footer p { color: rgba(255,255,255,0.8); font-size: 11.5px; font-weight: 500; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<!-- PWA Install Banner -->
+<div id="install-banner">
+  <span class="banner-icon">💝</span>
+  <div class="banner-text">
+    <strong>Add to Home Screen</strong>
+    <span>Save this invitation to your phone!</span>
+  </div>
+  <button id="install-btn">Install</button>
+  <button id="install-close">✕</button>
+</div>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-logos">
+      <div class="logos-pair">
+        <div class="logo-slot">
+          <img src="SchoolLogo.png" alt="UM Logo">
+        </div>
+        <div class="logo-slot">
+        <img src="VentaLogo.png" alt="College Logo"> 
+        </div>
+      </div>
+      <div class="school-block">
+        <div class="school-name">UNIVERSITY OF MINDANAO</div>
+        <div class="school-sub">Digos College · Digos City, Davao del Sur</div>
+      </div>
+    </div>
+    <div class="sparkle-bar">
+      <div class="sline"></div>
+      <span class="sdot">✦</span>
+      <span class="sdot">✦</span>
+      <span class="sdot">✦</span>
+      <div class="sline"></div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg-circles"></div>
+    <div class="photo-area">
+      <img src="anabia.png" alt="Ana Bia Gulles">
+    </div>
+    <div class="hero-caption">
+      <div class="be-part-txt">Be Part of My</div>
+      <div class="grad-title">Graduation Journey<span class="exclaim">!</span></div>
+    </div>
+  </div>
+
+  <!-- NAME BAND -->
+  <div class="name-band">
+    <h2>Hi, I'm Ana Bia L. Gulles</h2>
+    <p>a graduating student of University of Mindanao Digos College, pursuing<br>Bachelor of Secondary Education Major in English.</p>
+  </div>
+
+  <!-- BODY -->
+  <div class="content">
+    <p class="appeal">
+      As graduation approaches, I respectfully and humbly seek your support as I prepare to complete this significant milestone in my academic journey. Any contribution, regardless of the amount, would be deeply appreciated and will greatly assist me in covering the necessary expenses for this memorable occasion.
+    </p>
+  </div>
+
+  <!-- QR CODES -->
+  <div class="qr-wrapper">
+    <div class="qr-header">✦ You May Send Through ✦</div>
+    <div class="qr-cards">
+      <div class="qr-row">
+
+        <div class="qr-item">
+          <div class="qr-box">
+           <img src="Gcash.png" alt="GCash QR">
+          </div>
+          <div class="qr-name">Ana Bia L. Gulles</div>
+          <div class="qr-num">0981 779 8144</div>
+          <div class="qr-tag">GCash</div>
+        </div>
+
+        <div class="qr-item">
+          <div class="qr-box">
+        <img src="Maribank.png" alt="Maya QR">
+          </div>
+          <div class="qr-name">Ana Bia L. Gulles</div>
+          <div class="qr-num">0981 779 8144</div>
+          <div class="qr-tag">MariBank</div>
+        </div>
+
+        <div class="qr-item">
+          <div class="qr-box">
+           <img src="GoTyme.png" alt="GoTyme QR">
+          </div>
+          <div class="qr-name">Ana Bia L. Gulles</div>
+          <div class="qr-num">0981 779 8144</div>
+          <div class="qr-tag">GoTyme</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="content">
+    <button class="expenses-toggle" onclick="toggleExpenses()" id="exp-btn">
+      <span class="exp-btn-icon">🎓</span>
+      <span>See Graduation Expenses</span>
+      <span class="exp-arrow" id="exp-arrow">▼</span>
+    </button>
+
+    <div class="expenses-grid" id="expenses-panel">
+      <div class="exp-item"><div class="exp-dot"></div>TUITION FEES</div>
+      <div class="exp-item"><div class="exp-dot"></div>PICTORIAL FEE</div>
+      <div class="exp-item"><div class="exp-dot"></div>YEARBOOK (VINTA)</div>
+      <div class="exp-item"><div class="exp-dot"></div>TOGA RENTAL</div>
+      <div class="exp-item"><div class="exp-dot"></div>ALUMNI FEE</div>
+      <div class="exp-item"><div class="exp-dot"></div>FILIPINIANA RENTAL</div>
+      <div class="exp-item"><div class="exp-dot"></div>GRADUATION FEE</div>
+      <div class="exp-item"><div class="exp-dot"></div>OTHER EXPENSES</div>
+    </div>
+
+    <p class="thankyou">Thank you for your support and generosity. May you be blessed abundantly. 🙏</p>
+  </div>
+
+  <!-- MESSENGER -->
+  <div class="messenger-section">
+    <a href="https://m.me/anabia.gullesii" class="messenger-btn">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2C6.477 2 2 6.145 2 11.243c0 2.908 1.438 5.504 3.688 7.201v3.556l3.437-1.888c.918.254 1.892.391 2.875.391 5.523 0 10-4.145 10-9.26C22 6.145 17.523 2 12 2zm1.007 12.47l-2.548-2.72-4.973 2.72 5.473-5.808 2.608 2.72 4.913-2.72-5.473 5.808z"/>
+      </svg>
+      Message Me on Messenger
+    </a>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span class="hearts">♥ ♥ ♥</span>
+    <p>With love &amp; gratitude<br>Ana Bia L. Gulles · UM Digos College 2026</p>
+  </div>
+
+</div>
+
+<script>
+  // ── Expenses Toggle ──
+  function toggleExpenses() {
+    const panel = document.getElementById('expenses-panel');
+    const arrow = document.getElementById('exp-arrow');
+    const label = document.querySelector('#exp-btn span:nth-child(2)');
+    const isOpen = panel.classList.contains('open');
+    panel.classList.toggle('open', !isOpen);
+    arrow.classList.toggle('open', !isOpen);
+    label.textContent = isOpen ? 'See Graduation Expenses' : 'Hide Graduation Expenses';
+  }
+
+  // ── Service Worker ──
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then(r => console.log('SW registered:', r.scope))
+        .catch(e => console.log('SW error:', e));
+    });
+  }
+
+  // ── PWA Install Prompt ──
+  let deferredPrompt;
+  const banner = document.getElementById('install-banner');
+  const installBtn = document.getElementById('install-btn');
+  const closeBtn = document.getElementById('install-close');
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    setTimeout(() => banner.classList.add('show'), 3000);
+  });
+
+  installBtn.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    banner.classList.remove('show');
+  });
+
+  closeBtn.addEventListener('click', () => banner.classList.remove('show'));
+
+  window.addEventListener('appinstalled', () => {
+    banner.classList.remove('show');
+    deferredPrompt = null;
+  });
+</script>
+</body>
+</html>
